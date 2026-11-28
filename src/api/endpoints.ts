@@ -25,6 +25,11 @@ export const ENDPOINTS = {
     status: (id: string) => `/admin/organizers/${id}/status`,
     tournaments: (id: string) => `/admin/organizers/${id}/tournaments`,
   },
+  athletes: {
+    list: '/admin/athletes',
+    byId: (id: string) => `/admin/athletes/${id}`,
+    identity: (id: string) => `/admin/athletes/${id}/identity`,
+  },
   players: {
     list: (clubId: string) => `/admin/clubs/${clubId}/players`,
     byId: (clubId: string, playerId: string) => `/admin/clubs/${clubId}/players/${playerId}`,

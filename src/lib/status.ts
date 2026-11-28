@@ -62,9 +62,10 @@ export const PLAYER_STATUS: Record<string, StatusMeta> = {
   ACTIVE: { label: 'Activo', tone: 'success' },
   SUSPENDED: { label: 'Suspendido', tone: 'warning' },
   INACTIVE: { label: 'Inactivo', tone: 'neutral' },
-  DROPPED_OUT: { label: 'Retirado', tone: 'danger' },
+  DROPPED_OUT: { label: 'Se retiró', tone: 'danger' },
   PENDING: { label: 'Pendiente', tone: 'info' },
   REJECTED: { label: 'Rechazado', tone: 'danger' },
+  DELETED: { label: 'Retirado del club', tone: 'neutral' },
 };
 
 export const ADDON_STATUS: Record<string, StatusMeta> = {
