@@ -5,6 +5,7 @@ import { dashboardRoutes } from './dashboardRoutes';
 import { clubsRoutes } from './clubsRoutes';
 import { organizersRoutes } from './organizersRoutes';
 import { playersRoutes } from './playersRoutes';
+import { athletesRoutes } from './athletesRoutes';
 import { subscriptionsRoutes } from './subscriptionsRoutes';
 import { plansRoutes } from './plansRoutes';
 
@@ -17,6 +18,7 @@ export const router = createBrowserRouter([
       ...clubsRoutes,
       ...organizersRoutes,
       ...playersRoutes,
+      ...athletesRoutes,
       ...subscriptionsRoutes,
       ...plansRoutes,
     ],
