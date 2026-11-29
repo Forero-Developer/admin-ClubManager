@@ -1,9 +1,13 @@
 /** Deportista = la persona en todo ClubSport (Athlete); ficha = su inscripción en un club. */
 
+/** WITH_CLUB: con ficha viva · NO_CLUB: sin club · NEEDS_REVIEW: documento por revisar */
+export type AthleteFilter = 'WITH_CLUB' | 'NO_CLUB' | 'NEEDS_REVIEW';
+
 export interface AthleteListQuery {
   page?: number;
   limit?: number;
   search?: string;
+  filter?: AthleteFilter;
 }
 
 export interface AthleteListItem {
@@ -26,6 +30,8 @@ export interface AthletesPage {
   page: number;
   limit: number;
   lastPage: number;
+  /** Cuántos hay en cada filtro con la misma búsqueda (puede no venir si el backend es anterior) */
+  counts?: { all: number } & Record<AthleteFilter, number>;
 }
 
 export interface AthletePerson {
