@@ -7,7 +7,14 @@ import { EmptyState } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { ageFrom } from '@/lib/format';
 import { cn } from '@/lib/utils';
-import type { AthleteListItem } from '@/services/athletes/athletes.types';
+import type { AthleteFilter, AthleteListItem } from '@/services/athletes/athletes.types';
+import { TONE_CLASSES, type Tone } from '@/lib/status';
+
+const FILTERS: { value: AthleteFilter; label: string; tone: Tone }[] = [
+  { value: 'WITH_CLUB', label: 'Con club', tone: 'success' },
+  { value: 'NO_CLUB', label: 'Sin club', tone: 'neutral' },
+  { value: 'NEEDS_REVIEW', label: 'Documento por revisar', tone: 'warning' },
+];
 
 function AthleteRow({ athlete }: { athlete: AthleteListItem }) {
   const age = ageFrom(athlete.birthDate);
@@ -62,6 +69,7 @@ export function AthletesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
   const search = searchParams.get('search') || '';
+  const filter = (searchParams.get('filter') || '') as AthleteFilter | '';
   const [searchInput, setSearchInput] = useState(search);
 
   const updateParams = (updates: Record<string, string | undefined>) => {
@@ -70,7 +78,13 @@ export function AthletesPage() {
     setSearchParams(next);
   };
 
-  const { data, isLoading, isError, isFetching } = useAthletes({ page, limit: 20, search: search || undefined });
+  const { data, isLoading, isError, isFetching } = useAthletes({
+    page,
+    limit: 20,
+    search: search || undefined,
+    filter: filter || undefined,
+  });
+  const counts = data?.counts;
   const athletes = data?.data ?? [];
   const total = data?.total ?? 0;
   const applySearch = () => updateParams({ search: searchInput.trim() || undefined, page: '1' });
@@ -82,7 +96,7 @@ export function AthletesPage() {
           <h1 className="text-2xl font-bold tracking-tight text-text">Deportistas</h1>
           <p className="mt-0.5 text-sm text-text-secondary">
             {total > 0
-              ? `${total} deportistas${search ? ' con esta búsqueda' : ' en ClubSport'}`
+              ? `${total} deportistas${search || filter ? ' con estos filtros' : ' en ClubSport'}`
               : 'Cada deportista es una persona con sus fichas en uno o varios clubes.'}
           </p>
         </div>
@@ -114,6 +128,36 @@ export function AthletesPage() {
         )}
       </div>
 
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+        <button
+          onClick={() => updateParams({ filter: undefined, page: '1' })}
+          className={cn(
+            'inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition',
+            !filter ? 'bg-sidebar text-white shadow-md' : 'bg-surface text-text-secondary ring-1 ring-border hover:text-text',
+          )}
+        >
+          Todos{counts && <span className="opacity-70">{counts.all}</span>}
+        </button>
+        {FILTERS.map((f) => {
+          const active = filter === f.value;
+          const t = TONE_CLASSES[f.tone];
+          return (
+            <button
+              key={f.value}
+              onClick={() => updateParams({ filter: active ? undefined : f.value, page: '1' })}
+              className={cn(
+                'inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition',
+                active ? cn(t.badge, 'shadow-sm ring-2 ring-inset') : 'bg-surface text-text-secondary ring-1 ring-border hover:text-text',
+              )}
+            >
+              <span className={cn('h-2 w-2 rounded-full', t.dot)} />
+              {f.label}
+              {counts && <span className="opacity-70">{counts[f.value]}</span>}
+            </button>
+          );
+        })}
+      </div>
+
       {isLoading ? (
         <div className="grid gap-3 lg:grid-cols-2">
           {Array.from({ length: 8 }).map((_, i) => (
@@ -125,8 +169,8 @@ export function AthletesPage() {
       ) : athletes.length === 0 ? (
         <EmptyState
           icon={<Users size={22} />}
-          title={search ? 'No encontramos deportistas con esa búsqueda' : 'Aún no hay deportistas'}
-          description={search ? 'Prueba con otra parte del nombre o el número de documento sin puntos.' : undefined}
+          title={search || filter ? 'No hay deportistas con estos filtros' : 'Aún no hay deportistas'}
+          description={search || filter ? 'Prueba con otra parte del nombre, el documento sin puntos u otro filtro.' : undefined}
         />
       ) : (
         <div className={cn('grid gap-3 transition-opacity lg:grid-cols-2', isFetching && 'opacity-70')}>
