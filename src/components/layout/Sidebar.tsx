@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { LayoutDashboard, CreditCard, Wallet, LogOut, ChevronLeft, ChevronRight, Building2, Tags, X, Trophy, Users } from 'lucide-react';
+import { LayoutDashboard, CreditCard, Wallet, LogOut, ChevronLeft, ChevronRight, Building2, Tags, X, Trophy, Users, LifeBuoy } from 'lucide-react';
 import { useUiStore } from '@/store/uiStore';
 import { useAuthStore } from '@/store/authStore';
 import { cn } from '@/lib/utils';
@@ -14,6 +14,7 @@ const navigation = [
   { name: 'Cobros del mes', href: '/collections', icon: Wallet },
   { name: 'Suscripciones', href: '/subscriptions', icon: CreditCard },
   { name: 'Planes', href: '/plans', icon: Tags },
+  { name: 'Soporte', href: '/support', icon: LifeBuoy },
 ];
 
 function NavContent({ compact, onNavigate }: { compact: boolean; onNavigate?: () => void }) {
