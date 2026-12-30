@@ -19,6 +19,13 @@ export const ENDPOINTS = {
     cancelRecurring: (id: string) => `/admin/clubs/${id}/payment-profile/cancel-recurring`,
     internal: (id: string) => `/admin/clubs/${id}/internal`,
   },
+  releaseNotes: {
+    list: '/admin/release-notes',
+    byId: (id: string) => `/admin/release-notes/${id}`,
+    image: '/admin/release-notes/image',
+    publish: (id: string) => `/admin/release-notes/${id}/publish`,
+    unpublish: (id: string) => `/admin/release-notes/${id}/unpublish`,
+  },
   platformSettings: {
     all: '/admin/platform-settings',
     support: '/admin/platform-settings/support',
