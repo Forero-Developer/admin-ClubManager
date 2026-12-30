@@ -38,6 +38,8 @@ export interface ReleaseNote extends ReleaseNoteInput {
   /** null = borrador */
   publishedAt: string | null;
   readCount: number;
+  /** Links de los PR de GitHub que la crearon; vacío = escrita a mano */
+  sources: string[];
   createdAt: string;
   updatedAt: string;
 }

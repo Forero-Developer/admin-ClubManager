@@ -67,5 +67,11 @@ export const EMPTY_NOTE: ReleaseNoteInput = {
 
 export const kindOf = (kind: ReleaseNoteKind) => KINDS.find((k) => k.value === kind) ?? KINDS[0];
 
+/** ".../clubmanager/pull/214" → "clubmanager #214" */
+export const pullRequestLabel = (url: string) => {
+  const [, repo, number] = /([^/]+)\/pull\/(\d+)/.exec(url) ?? [];
+  return repo ? `${repo} #${number}` : url;
+};
+
 export const labelsOf = <T extends string>(options: Option<T>[], values: T[]) =>
   options.filter((option) => values.includes(option.value)).map((option) => option.label);
