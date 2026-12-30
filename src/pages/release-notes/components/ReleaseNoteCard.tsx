@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, Eye, Sparkles, Star } from 'lucide-react';
+import { ChevronRight, Eye, GitMerge, Sparkles, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { formatDate, formatRelative } from '@/lib/format';
 import type { ReleaseNote } from '@/services/release-notes/release-notes.types';
@@ -25,6 +25,9 @@ export function ReleaseNoteCard({ note }: { note: ReleaseNote }) {
           <Badge tone={kind.tone}>{kind.label}</Badge>
           {note.featured && (
             <Badge tone="warning"><Star size={11} /> Importante</Badge>
+          )}
+          {note.sources.length > 0 && (
+            <Badge title="Se creó sola al mergear un PR"><GitMerge size={11} /> GitHub</Badge>
           )}
         </div>
         <p className="mt-1.5 truncate font-semibold text-text">{note.title}</p>

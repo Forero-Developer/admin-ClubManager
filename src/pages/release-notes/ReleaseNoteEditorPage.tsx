@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useBlocker, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Send, Sparkles, Trash2, Undo2 } from 'lucide-react';
+import { ArrowLeft, GitMerge, Send, Sparkles, Trash2, Undo2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -12,7 +12,7 @@ import { NoteFormFields } from './components/NoteFormFields';
 import { PhonePreview } from './components/PhonePreview';
 import { useReleaseNote, useReleaseNoteActions } from './hooks/useReleaseNotes';
 import { errorsOf, inputOf, sameNote } from './release-note-form';
-import { AUDIENCES, EMPTY_NOTE, labelsOf } from './release-notes.constants';
+import { AUDIENCES, EMPTY_NOTE, labelsOf, pullRequestLabel } from './release-notes.constants';
 
 type Confirming = 'publish' | 'unpublish' | 'delete' | null;
 
@@ -108,6 +108,16 @@ function Editor({ saved }: { saved: ReleaseNote | null }) {
         {saved?.publishedAt && (
           <p className="mt-1 text-sm text-text-secondary">
             Desde el {formatDateTime(saved.publishedAt)} · La {saved.readCount === 1 ? 'vio 1 persona' : `vieron ${saved.readCount} personas`}
+          </p>
+        )}
+        {saved && saved.sources.length > 0 && (
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-text-secondary">
+            <GitMerge size={15} /> Creada desde GitHub:
+            {saved.sources.map((url) => (
+              <a key={url} href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-medium text-primary-hover hover:underline">
+                {pullRequestLabel(url)}
+              </a>
+            ))}
           </p>
         )}
       </div>
