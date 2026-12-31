@@ -1,5 +1,5 @@
 /** Lo que sabemos de cada familia y puede ir en un mensaje. */
-export type TemplateField = 'Club' | 'Deportista' | 'Concepto' | 'Valor' | 'Fecha';
+export type TemplateField = 'Club' | 'Deportista' | 'Acudiente' | 'Concepto' | 'Valor' | 'Fecha';
 
 /** UNKNOWN: nunca se ha consultado. MISSING: ya no está en WhatsApp. */
 export type TemplateStatus = 'APPROVED' | 'PENDING' | 'REJECTED' | 'PAUSED' | 'DISABLED' | 'MISSING' | 'UNKNOWN';
@@ -23,6 +23,8 @@ export interface MessageTemplate {
   holes: string[];
   /** Por qué no se puede encender */
   blocker: string | null;
+  /** Por qué no se toca: no es para recordar pagos. Un servidor anterior no lo manda */
+  reserved?: string | null;
 }
 
 export interface MessageTemplates {

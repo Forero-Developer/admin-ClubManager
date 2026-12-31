@@ -15,6 +15,7 @@ export const TEMPLATE_STATUS: Record<TemplateStatus, StatusMeta> = {
 export const FIELD_EXAMPLES: Record<TemplateField, string> = {
   Club: 'Estrellas FC',
   Deportista: 'Camila Zapata',
+  Acudiente: 'Marta Zapata',
   Concepto: 'Mensualidad de enero',
   Valor: '$ 120.000',
   Fecha: '5 de enero de 2027',
