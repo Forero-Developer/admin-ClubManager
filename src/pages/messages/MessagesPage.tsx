@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/Card';
 import { formatDateTime } from '@/lib/format';
 import type { MessageTemplate, MessageTemplates } from '@/services/message-templates/message-templates.types';
+import { OtherTemplates } from './components/OtherTemplates';
 import { TemplateCard } from './components/TemplateCard';
 import { TemplateEditor } from './components/TemplateEditor';
 import { useMessageTemplates, useReorderTemplates, useSyncTemplates, useUpdateTemplate } from './hooks/useMessageTemplates';
@@ -51,8 +52,11 @@ function TemplateList({ data: { templates, connected, syncedAt } }: { data: Mess
   const reorder = useReorderTemplates();
   const busy = sync.isPending || update.isPending || reorder.isPending;
 
+  const reminders = templates.filter((t) => !t.reserved);
+  const others = templates.filter((t) => t.reserved);
+
   const swap = (i: number, j: number) => {
-    const ids = templates.map((t) => t.id);
+    const ids = reminders.map((t) => t.id);
     [ids[i], ids[j]] = [ids[j], ids[i]];
     reorder.mutate(ids);
   };
@@ -80,7 +84,7 @@ function TemplateList({ data: { templates, connected, syncedAt } }: { data: Mess
       )}
 
       <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
-        {templates.map((template, i) => (
+        {reminders.map((template, i) => (
           <TemplateCard
             key={template.id}
             template={template}
@@ -88,10 +92,12 @@ function TemplateList({ data: { templates, connected, syncedAt } }: { data: Mess
             onToggle={(enabled) => update.mutate({ id: template.id, enabled })}
             onEdit={() => setEditing(template)}
             onUp={i > 0 ? () => swap(i, i - 1) : undefined}
-            onDown={i < templates.length - 1 ? () => swap(i, i + 1) : undefined}
+            onDown={i < reminders.length - 1 ? () => swap(i, i + 1) : undefined}
           />
         ))}
       </div>
+
+      {others.length > 0 && <OtherTemplates templates={others} />}
 
       {editing && <TemplateEditor template={editing} onClose={() => setEditing(null)} />}
     </>
