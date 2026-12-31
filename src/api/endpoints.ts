@@ -30,6 +30,12 @@ export const ENDPOINTS = {
     all: '/admin/platform-settings',
     support: '/admin/platform-settings/support',
   },
+  messageTemplates: {
+    all: '/admin/message-templates',
+    sync: '/admin/message-templates/sync',
+    order: '/admin/message-templates/order',
+    byId: (id: string) => `/admin/message-templates/${encodeURIComponent(id)}`,
+  },
   organizers: {
     list: '/admin/organizers',
     byId: (id: string) => `/admin/organizers/${id}`,
